@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triple Power Monitor Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 40px 10px;
+            background-color: #121212;
+            color: #e0e0e0;
+            transition: background-color 0.5s ease;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 2px solid #333;
+            min-width: 320px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .reading {
+            font-size: 3em;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .status-box {
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .normal { color: #00e676; border: 1px solid #00e676; }
+        .abuse { color: #ff1744; border: 1px solid #ff1744; background: rgba(255, 23, 68, 0.1); }
+
+        .card-abuse {
+            border-color: #ff1744;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="font-size: 2.5em; border: none; margin-bottom: 50px;">⚡ Smart Energy Monitoring System</h1>
+
+    <div class="dashboard-grid">
+        <div class="card" id="card-Device 1">
+            <h1>Monitor: Device 1</h1>
+            <h2 class="reading" id="display-Device 1">---</h2>
+            <p>Status: <span id="status-Device 1" class="status-box">Waiting...</span></p>
+        </div>
+
+        <div class="card" id="card-Device 2">
+            <h1>Monitor: Device 2</h1>
+            <h2 class="reading" id="display-Device 2">---</h2>
+            <p>Status: <span id="status-Device 2" class="status-box">Waiting...</span></p>
+        </div>
+
+        <div class="card" id="card-Device 3">
+            <h1>Monitor: Device 3</h1>
+            <h2 class="reading" id="display-Device 3">---</h2>
+            <p>Status: <span id="status-Device 3" class="status-box">Waiting...</span></p>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        socket.on('update', (data) => {
+            // Locate the elements specific to the device ID
+            const display = document.getElementById(`display-${data.device}`);
+            const statusBox = document.getElementById(`status-${data.device}`);
+            const card = document.getElementById(`card-${data.device}`);
+
+            if (display && statusBox) {
+                display.innerText = `${data.value} Units`;
+                statusBox.innerText = data.status;
+
+                // Update styling based on status string from AVR
+                if (data.status === "ABUSE") {
+                    statusBox.className = "status-box abuse";
+                    card.classList.add('card-abuse');
+                } else {
+                    statusBox.className = "status-box normal";
+                    card.classList.remove('card-abuse');
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

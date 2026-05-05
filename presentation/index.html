@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Energy Monitoring & Abuse Detection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Navigation Dots -->
+  <nav class="slide-nav">
+    <span class="nav-dot active" data-slide="0"></span>
+    <span class="nav-dot" data-slide="1"></span>
+    <span class="nav-dot" data-slide="2"></span>
+    <span class="nav-dot" data-slide="3"></span>
+    <span class="nav-dot" data-slide="4"></span>
+    <span class="nav-dot" data-slide="5"></span>
+    <span class="nav-dot" data-slide="6"></span>
+    <span class="nav-dot" data-slide="7"></span>
+    <span class="nav-dot" data-slide="8"></span>
+    <span class="nav-dot" data-slide="9"></span>
+    <span class="nav-dot" data-slide="10"></span>
+  </nav>
+
+  <!-- Arrow Navigation -->
+  <button class="arrow arrow-left" id="prevBtn">&#10094;</button>
+  <button class="arrow arrow-right" id="nextBtn">&#10095;</button>
+
+  <!-- Slide Container -->
+  <div class="slider-container">
+    <!-- Slide 1: Title -->
+    <section class="slide slide-1 active">
+      <div class="slide-content">
+        <div class="icon-container">
+          <div class="energy-icon">
+            <svg viewBox="0 0 100 100" class="bolt-svg">
+              <polygon points="55,5 25,50 45,50 35,95 75,40 55,40" fill="url(#boltGradient)" />
+              <defs>
+                <linearGradient id="boltGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: #ffd700" />
+                  <stop offset="100%" style="stop-color: #ffa500" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <h1 class="main-title">Smart Energy Monitoring</h1>
+        <h2 class="subtitle">& Abuse Detection System</h2>
+        <p class="tagline">Embedded Systems Project</p>
+        <div class="team-info">
+          <p>Presented by: <strong>Girgis Emad & Patric Shehata</strong></p>
+          <p class="course">Embedded Systems Course - 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem 1 - Faulty Devices -->
+    <section class="slide slide-problem">
+      <div class="slide-content">
+        <h2 class="slide-title">The Problem</h2>
+        <div class="single-problem-card">
+          <div class="problem-icon-large">🔥</div>
+          <h3>Faulty Devices</h3>
+          <p>
+            Broken electrical devices consume excessive power, leading to
+            safety hazards and fire risks. Without proper monitoring, these
+            issues go undetected until serious damage occurs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Problem 2 - High Energy Bills -->
+    <section class="slide slide-problem">
+      <div class="slide-content">
+        <h2 class="slide-title">The Problem</h2>
+        <div class="single-problem-card">
+          <div class="problem-icon-large">💸</div>
+          <h3>High Energy Bills</h3>
+          <p>
+            Undetected power abuse results in unexpectedly high electricity
+            costs for homes and businesses. Faulty equipment can consume 2-3x
+            more power than normal operation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Problem 3 - No Real-Time Monitoring -->
+    <section class="slide slide-problem">
+      <div class="slide-content">
+        <h2 class="slide-title">The Problem</h2>
+        <div class="single-problem-card">
+          <div class="problem-icon-large">⚡</div>
+          <h3>No Real-Time Monitoring</h3>
+          <p>
+            Traditional systems lack instant detection and notification
+            capabilities. By the time issues are discovered, significant
+            damage or waste has already occurred.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Slide 6: Our Solution -->
+    <section class="slide slide-3">
+      <div class="slide-content">
+        <h2 class="slide-title">Our Solution</h2>
+        <div class="solution-container">
+          <div class="solution-diagram">
+            <div class="diagram-item sensor">
+              <div class="diagram-icon">📡</div>
+              <span>Sensor</span>
+            </div>
+            <div class="arrow-connector">→</div>
+            <div class="diagram-item mcu">
+              <div class="diagram-icon">🔧</div>
+              <span>ATmega32</span>
+            </div>
+            <div class="arrow-connector">→</div>
+            <div class="diagram-item server">
+              <div class="diagram-icon">🖥️</div>
+              <span>Server</span>
+            </div>
+            <div class="arrow-connector">→</div>
+            <div class="diagram-item webapp">
+              <div class="diagram-icon">📱</div>
+              <span>Web App</span>
+            </div>
+          </div>
+          <div class="solution-features">
+            <div class="feature">
+              <span class="check">✓</span>
+              <p>Real-time power consumption monitoring</p>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <p>Automatic abuse detection when threshold exceeded</p>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <p>Instant web notifications and alerts</p>
+            </div>
+            <div class="feature">
+              <span class="check">✓</span>
+              <p>Live dashboard with historical data</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Slide 9: Software Layer -->
+    <section class="slide slide-arch-single">
+      <div class="slide-content">
+        <h2 class="slide-title">System Architecture</h2>
+        <h3 class="arch-subtitle">Software Layer</h3>
+        <div class="arch-single-container software-theme">
+          <div class="arch-grid">
+            <div class="arch-card">
+              <span class="arch-card-icon">🖥️</span>
+              <h4>Node.js Server</h4>
+              <p>
+                Backend server handling serial port communication and data
+                processing
+              </p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card-icon">⚛️</span>
+              <h4>React Frontend</h4>
+              <p>Modern web interface built with React.js and Tailwind CSS</p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card-icon">📈</span>
+              <h4>Live Charts</h4>
+              <p>
+                Real-time data visualization showing power consumption trends
+              </p>
+            </div>
+            <div class="arch-card">
+              <span class="arch-card-icon">🔔</span>
+              <h4>Alert System</h4>
+              <p>Instant notifications when power abuse is detected</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Slide 11: Thank You -->
+    <section class="slide slide-thankyou">
+      <div class="slide-content">
+        <div class="thankyou-container">
+          <div class="icon-container">
+            <div class="energy-icon">
+              <svg viewBox="0 0 100 100" class="bolt-svg">
+                <polygon points="55,5 25,50 45,50 35,95 75,40 55,40" fill="url(#boltGradient2)" />
+                <defs>
+                  <linearGradient id="boltGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: #4facfe" />
+                    <stop offset="100%" style="stop-color: #00f2fe" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <h1 class="thankyou-title">Thank You!</h1>
+          <p class="thankyou-subtitle">
+            Smart Energy Monitoring & Abuse Detection System
+          </p>
+          <div class="team-credit">
+            <p>Presented by</p>
+            <h3>Girgis Emad & Patric Shehata</h3>
+          </div>
+          <p class="questions">Any Questions?</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <!-- Slide Counter -->
+  <div class="slide-counter">
+    <span id="currentSlide">1</span> / <span id="totalSlides">11</span>
+  </div>
+
+  <script>
+    // Presentation JavaScript
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".nav-dot");
+    const progress = document.getElementById("progress");
+    const currentSlideSpan = document.getElementById("currentSlide");
+    const totalSlidesSpan = document.getElementById("totalSlides");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    totalSlidesSpan.textContent = totalSlides;
+
+    function updateSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active", "prev");
+        if (i === index) {
+          slide.classList.add("active");
+        } else if (i < index) {
+          slide.classList.add("prev");
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+      });
+
+      progress.style.width = ((index + 1) / totalSlides) * 100 + "%";
+      currentSlideSpan.textContent = index + 1;
+      currentSlide = index;
+
+      // Update arrow visibility
+      prevBtn.style.opacity = index === 0 ? "0.3" : "1";
+      nextBtn.style.opacity = index === totalSlides - 1 ? "0.3" : "1";
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        updateSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        updateSlide(currentSlide - 1);
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
+        prevSlide();
+      }
+    });
+
+    // Click navigation
+    prevBtn.addEventListener("click", prevSlide);
+    nextBtn.addEventListener("click", nextSlide);
+
+    // Dot navigation
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => updateSlide(i));
+    });
+
+    // Touch support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        nextSlide();
+      } else if (touchEndX - touchStartX > 50) {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+# Editor
+.vscode/
+.idea/
+
+# Node / React
+node_modules/
+dist/
+build/
+.cache/
+npm-debug.log*
+
+# Env
+.env
+.env.*
+
+# Proteus backups
+*.pdsbak
+*.workspace
+*.log
+
+# Embedded build outputs
+*.elf
+*.hex
+*.o
+*.obj
+*.map
+*.lst
+*.bin
+*.out
+
+# Compile database
+compile_commands
+compile_commands.json
+
+# OS
+Thumbs.db
+.DS_Store
